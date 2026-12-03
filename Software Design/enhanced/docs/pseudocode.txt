@@ -1,0 +1,193 @@
+DRAW IT OR LOSE IT — PRE-IMPLEMENTATION PSEUDOCODE
+
+Scope
+-----
+Describe the behavior from the design document before implementation:
+game creation and lookup, adding teams to games, adding players to teams,
+duplicate-name handling, and the API/client boundary.
+
+The pseudocode is technology-neutral. It assumes persistent storage and
+unique IDs across all running API instances. Authentication is represented as
+a boundary because its detailed behavior is not specified in the design.
+
+
+ENTITY MODEL
+------------
+
+ABSTRACT Entity
+    id
+    name
+    createdAt
+
+Game EXTENDS Entity
+    teams
+
+Team EXTENDS Entity
+    gameId
+    players
+
+Player EXTENDS Entity
+    teamId
+
+The relationships are:
+    Game 1 -> 0..many Teams
+    Team 1 -> 0..many Players
+
+
+API REQUEST BOUNDARY
+--------------------
+
+FUNCTION handleRequest(request):
+    REQUIRE request uses HTTPS
+    principal = authenticate(request)
+    IF principal is not authenticated:
+        RETURN unauthorized response
+
+    authorize(principal, request.operation)
+    IF principal is not allowed:
+        RETURN forbidden response
+
+    VALIDATE request shape and required fields
+    IF invalid:
+        RETURN validation error
+
+    ROUTE request to the requested operation
+
+NOTE: Authentication, authorization rules, and registration flows require
+additional product/security requirements before implementation.
+
+
+CREATE GAME
+-----------
+
+FUNCTION createGame(name):
+    normalizedName = validateAndNormalizeName(name)
+    IF validation fails:
+        RETURN validation error
+
+    game = new Game(
+        id = generateGloballyUniqueId(),
+        name = normalizedName
+    )
+    savedGame = database.insertGame(game)
+    RETURN savedGame with result = CREATED
+
+
+ADD TEAM TO GAME
+----------------
+
+FUNCTION addTeam(gameId, teamName):
+    normalizedName = validateAndNormalizeName(teamName)
+    IF validation fails:
+        RETURN validation error
+
+    game = database.findGameById(gameId)
+    IF game does not exist:
+        RETURN NOT_FOUND
+
+    outcome = database.insertTeamIfAbsentByGameAndName(
+        gameId,
+        normalizedName,
+        generateGloballyUniqueId()
+    )
+    IF outcome is EXISTING:
+        RETURN outcome.team with result = ALREADY_EXISTS
+    IF outcome is CREATED:
+        RETURN outcome.team with result = CREATED
+    RETURN explicit persistence error
+
+The database operation must rely on the scoped uniqueness constraint and
+handle conflicts atomically (for example, insert-on-conflict and return the
+existing row). Do not implement this as a check-then-insert alone: concurrent
+requests could both pass the check.
+
+
+ADD PLAYER TO TEAM
+------------------
+
+FUNCTION addPlayer(gameId, teamId, playerName):
+    normalizedName = validateAndNormalizeName(playerName)
+    IF validation fails:
+        RETURN validation error
+
+    team = database.findTeamByIdAndGameId(teamId, gameId)
+    IF team does not exist:
+        RETURN NOT_FOUND
+
+    outcome = database.insertPlayerIfAbsentByTeamAndName(
+        teamId,
+        normalizedName,
+        generateGloballyUniqueId()
+    )
+    IF outcome is EXISTING:
+        RETURN outcome.player with result = ALREADY_EXISTS
+    IF outcome is CREATED:
+        RETURN outcome.player with result = CREATED
+    RETURN explicit persistence error
+
+The database operation must rely on the scoped uniqueness constraint and
+handle conflicts atomically. Do not implement this as a check-then-insert
+alone: concurrent requests could both pass the check.
+
+
+LOOKUP OPERATIONS
+-----------------
+
+FUNCTION getGame(gameId):
+    game = database.findGameById(gameId)
+    IF game does not exist:
+        RETURN NOT_FOUND
+    RETURN game
+
+FUNCTION getTeam(gameId, teamId OR teamName):
+    IF teamId was provided:
+        team = database.findTeamByIdAndGameId(teamId, gameId)
+    ELSE:
+        team = database.findTeamByNameWithinGame(gameId, teamName)
+
+    IF team does not exist:
+        RETURN NOT_FOUND
+    RETURN team
+
+FUNCTION getPlayer(gameId, teamId, playerId OR playerName):
+    VERIFY team exists within gameId
+    IF team does not exist:
+        RETURN NOT_FOUND
+
+    IF playerId was provided:
+        player = database.findPlayerByIdAndTeamId(playerId, teamId)
+    ELSE:
+        player = database.findPlayerByNameWithinTeam(teamId, playerName)
+
+    IF player does not exist:
+        RETURN NOT_FOUND
+    RETURN player
+
+
+WEB APPLICATION
+---------------
+
+FUNCTION performUserAction(action):
+    collect user input
+    perform client-side checks for usability
+    send HTTPS request to Web API
+    IF response indicates success:
+        display returned game, team, or player
+    ELSE:
+        display a clear actionable error
+
+The API is the source of truth; client-side checks do not replace API
+validation or database uniqueness constraints.
+
+
+PERSISTENCE AND ID RULES
+------------------------
+
+- Persist games, teams, and players in PostgreSQL.
+- Enforce team-name uniqueness per game in the database.
+- Enforce player-name uniqueness per team in the database.
+- Generate IDs using a database-generated or distributed-safe mechanism.
+- Do not rely on an in-memory singleton for uniqueness or persistence when
+  multiple API instances can run.
+- Define name normalization, case sensitivity, deletion behavior, and API
+  response/error formats before implementation.

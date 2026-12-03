@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Library lending</title>
+  <style>
+    body { font: 1rem/1.5 system-ui, sans-serif; max-width: 70rem; margin: auto; padding: 1rem; color: #172033; }
+    h1, h2 { color: #173c60; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { padding: .5rem; border-bottom: 1px solid #ccd5de; text-align: left; }
+    .forms { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; }
+    section { border: 1px solid #ccd5de; border-radius: .4rem; padding: 1rem; }
+    label { display: block; font-weight: 600; }
+    input { box-sizing: border-box; max-width: 100%; padding: .4rem; }
+    button { padding: .5rem 1rem; cursor: pointer; }
+    .errorlist { color: #a02222; }
+    .notice { background: #e5f2fb; padding: .75rem; }
+  </style>
+</head>
+<body>
+  <h1>Library lending</h1>
+  {% for message in messages %}<p class="notice" role="status">{{ message }}</p>{% endfor %}
+  <h2>Catalog</h2>
+  <table>
+    <thead><tr><th>Book ID</th><th>Title</th><th>Author</th><th>Genre</th><th>Available</th></tr></thead>
+    <tbody>
+      {% for id, title, author, genre, copies in books %}
+      <tr><td>{{ id }}</td><td>{{ title }}</td><td>{{ author|default_if_none:"" }}</td><td>{{ genre|default_if_none:"" }}</td><td>{{ copies }}</td></tr>
+      {% empty %}<tr><td colspan="5">No books in the catalog.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+  <p>Enter your credentials for each lending action. Your password is not stored in the browser session.</p>
+  <div class="forms">
+    <section>
+      <h2>Register</h2>
+      <form method="post" action="/register/">{% csrf_token %}{{ forms.register.as_p }}<button type="submit">Create account</button></form>
+    </section>
+    <section>
+      <h2>Borrow a book</h2>
+      <form method="post" action="/checkout/">{% csrf_token %}{{ forms.checkout.as_p }}<button type="submit">Borrow</button></form>
+    </section>
+    <section>
+      <h2>View my loans</h2>
+      <form method="post" action="/loans/">{% csrf_token %}{{ forms.loans.as_p }}<button type="submit">View loans</button></form>
+      {% if loans is not None %}
+        <h3>Open loans</h3>
+        <ul>{% for id, title, date in loans %}<li>Loan {{ id }}: {{ title }} ({{ date }})</li>{% empty %}<li>No open loans.</li>{% endfor %}</ul>
+      {% endif %}
+    </section>
+    <section>
+      <h2>Return a book</h2>
+      <form method="post" action="/return/">{% csrf_token %}{{ forms.return.as_p }}<button type="submit">Return</button></form>
+    </section>
+  </div>
+</body>
+</html>

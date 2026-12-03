@@ -1,0 +1,29 @@
+Changes made for module 3
+
+Library.py
+    Added method list_books
+    Added method list_loans
+    Line 128: Added for update clause
+
+Added DJango Web App for Library Lending
+    README.md - create a readme to explain how to use the software (configure & run)
+    requirements.txt - contains the required modules for building & running the app
+    webapp.py - Django web app script to manage library actions
+    /templates/error.html - display error if library database is inaccessible
+    /templates/index.html - main index page for the web app
+    /tests/test_webapp.py - runs unit test against the web app
+
+    Configure and Setup:
+
+    Create a new database under PostgreSql called lending using pgAdmin4
+    Run in Psql:  GRANT CREATE ON SCHEMA public TO lending;
+
+    # Set the environment variable
+    $env:LIBRARY_DATABASE_URL = "dbname=lending user=lending password=lending host=localhost" 
+    
+    # Define the database schema
+    python -c "import os; from library import Library; lib = Library(os.environ['LIBRARY_DATABASE_URL']); lib.setup_database(); lib.close()"
+
+    # Run the web app for testing
+    python webapp.py runserver 127.0.0.1:8000
+    open http://127.0.0.1:8000/ in the web browser

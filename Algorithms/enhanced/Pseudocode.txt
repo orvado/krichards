@@ -1,0 +1,83 @@
+Configurable CSV Binary Search Tree - Proposed Pseudocode
+
+Goal
+    Load CSV files with different columns without changing program code.
+    Index records by one chosen column, using that column's configured type.
+    Keep the existing bid CSV and its ordinal string ID as the default.
+
+Configuration
+    CSV path
+    Key column name
+    Key type: text, integer, decimal, or date
+    For a numeric or date key, the culture and, for dates, the date format
+
+    Example default: eBid_Monthly_Sales.csv, "Auction ID", text
+    Choose a different path, key column, and type through user input.
+    Retain the current command-line CSV path and optional search key.
+    Use the current bid defaults when no new configuration is supplied.
+
+Records
+    Keep the CSV header and each row's fields as text, in column order.
+    Store a parsed key alongside each row in the tree.
+    Non-key fields need no conversion: preserve and display their original text.
+    The configured type controls key validation, ordering, search, and removal.
+    For text keys, compare ordinally as in the current app.
+    For numeric and date keys, compare their parsed values.
+
+LoadCsv(path, keyColumn, keyType, culture, dateFormat)
+    Open path using the existing CSV parser with quoted-field support.
+    Read header; reject an empty file, empty or duplicate column names.
+    Find keyColumn by name in the header; report an error if it is absent.
+    Create an empty temporary tree with the comparison for keyType.
+
+    FOR each CSV record
+        Read all fields, including quoted commas and quoted line breaks.
+        IF field count differs from header count
+            Report the record number and stop loading.
+        Parse the key field using the configured type, culture, and date format.
+        IF the key is empty or parsing fails
+            Report the record number and key column, then stop loading.
+        Insert the parsed key and original row fields into the temporary tree.
+
+    Replace the active tree and header with the temporary tree and header.
+    Display the number of records loaded.
+    On file, CSV, configuration, or key errors, report the error and keep the
+    previously loaded tree unchanged.
+
+Tree
+    Generalize the existing tree to store a key and a row instead of a Bid.
+    Use the same key comparison for insertion, search, and removal.
+    Preserve the existing iterative search and traversals.
+    Insert duplicate keys into the right subtree, as the current tree does.
+    Search and removal operate on the first matching node.
+
+SearchRecord(input)
+    Parse input using the active key configuration.
+    IF parsing fails
+        Report an invalid key and return.
+
+    current <- root
+    WHILE current is not null
+        comparison <- compare parsed input with current.key
+        IF comparison equals 0
+            Display current row using the CSV headers.
+            RETURN
+        ELSE IF comparison is less than 0
+            current <- current.left
+        ELSE
+            current <- current.right
+    Report that the key was not found.
+
+Menu
+    Load: choose or accept the CSV path, key column, and key type; load the file.
+    Display: traverse the tree in order and display each row with its headers.
+    Find: use the command-line search key, or ask for one; call SearchRecord.
+    Remove: use the same key input and parsing as Find; report success or absence.
+    Exit: end the program.
+
+Validation before implementation is complete
+    Test the existing bid CSV and ordinal string ordering.
+    Test another CSV with different headers and numeric or date keys.
+    Test typed ordering, searching, removal, and duplicate keys.
+    Test quoted fields, invalid keys, missing columns, and malformed rows.
+    Verify a failed load leaves previously loaded records intact.

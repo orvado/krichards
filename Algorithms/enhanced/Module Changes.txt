@@ -1,0 +1,11 @@
+Module 3 Changes
+
+Added a C# console app in Program.cs and BinarySearchTree.csproj
+Keep the original BST menu and CSV loading
+Use a record struct for bids
+Uses iterative tree operations to avoid recursion depth issues
+Tree nodes remain reference objects so their links can be updated directly.
+
+Conversion preserves the BST sort algorithm.
+The app builds and successfully loaded 12,023 CSV records
+Found bid 98223, removed it, and confirmed it was no longer found.
