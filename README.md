@@ -2,6 +2,12 @@
 
 This repository is a portfolio of my work in computer science.
 
+## Artifact Narratives
+
+- [Software Engineering & Design](Software%20Design/index.html)
+- [Algorithms & Data Structures](Algorithms/index.html)
+- [Databases](Databases/index.html)
+
 ## Competency Areas
 
 - [Client Server](Client%20Server/) - Development of client-server applications, data handling, and interactive dashboard interfaces.
