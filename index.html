@@ -9,13 +9,57 @@
 <body>
   <main>
     <h1>Ken Richards Computer Science Portfolio</h1>
-    <p>A portfolio of my work in computer science.</p>
-    <h2>Artifact Narratives</h2>
-    <ul>
-      <li><a href="Software%20Design/index.html">Software Engineering &amp; Design</a></li>
-      <li><a href="Algorithms/index.html">Algorithms &amp; Data Structures</a></li>
-      <li><a href="Databases/index.html">Databases</a></li>
-    </ul>
+    <article aria-labelledby="self-assessment">
+      <h2 id="self-assessment">Professional Self-Assessment</h2>
+      <p>My computer science education and capstone have strengthened my ability to turn requirements into maintainable software. Developing this portfolio gave me an opportunity to revisit earlier work, assess its limitations, and improve it using the design, programming, and testing practices I developed throughout the program. I bring both academic study and professional experience on an Agile development team. My goal is to continue building desktop software in a modern object-oriented language, while applying my experience with databases, back-end services, and user interfaces.</p>
+
+      <h3>Collaboration and Communication</h3>
+      <p>In my professional work, I collaborated with an Agile team developing Windows desktop software. Daily standups, sprint planning, story and task writing, use cases, and sprint reviews helped us coordinate our work and develop software incrementally. We worked toward code that could be released at the end of each two-week sprint. CS 250, Software Development Lifecycle, reinforced the value of Scrum practices and using software design specifications to guide a team.</p>
+      <p>I value communication that connects technical decisions to the needs of stakeholders. A clear use case can help developers understand expected behavior, testers identify scenarios, and stakeholders evaluate whether a solution addresses the original need. I have learned to use requirements, diagrams, and prototypes to make assumptions visible and communicate progress, while recognizing that effective collaboration also requires listening to feedback and adjusting the design.</p>
+
+      <h3>Technical Skills and Professional Values</h3>
+      <p>In CS 260, Data Structures and Algorithms, I studied search and sort algorithms and used Big O notation to analyze efficiency, including CPU and memory costs. That work taught me to consider how a solution behaves as its input grows rather than selecting an algorithm solely because it works on a small example. IT 315, Object-Oriented Analysis and Design, strengthened my understanding of C++ object-oriented design and modular code. I apply these principles by separating responsibilities and choosing structures that support the operations an application needs.</p>
+      <p>My software engineering approach emphasizes readable code, design before implementation, and verification throughout development. In CS 320, Software Testing, Automation, and Quality Assurance, I studied manual and automated testing, unit tests, and test case writing in an Agile environment. My professional experience with NUnit also helped me appreciate how repeatable tests support changes to existing software. DAD 220, Introduction to SQL, developed my understanding of relational and document databases, schema creation, permissions, and create, read, update, and delete operations, including simple Python applications.</p>
+      <p>Security is part of the design process, not a feature to add at the end. In IT 380, Cybersecurity and Information Assurance, I studied the use of OWASP vulnerability information and Java tools to analyze code during automated builds. This reinforced the importance of validating input, protecting credentials, managing permissions, and identifying risks before deployment. I also recognize the difference between a working local prototype and a production-ready system that requires controls such as encrypted transport and appropriate authentication.</p>
+      <p>Coursework beyond the core capstone areas broadened my perspective on user-facing software. In CS 330, Computational Graphics and Visualization, I worked with 3D assets, scenes, and basic animation. In CS 360, Mobile Architecture and Programming, I developed simple Android applications using Java, Kotlin, and Android Studio and studied publishing to Google Play. These experiences complement my interest in creating professional interfaces for desktop and web applications. I am also interested in exploring artificial intelligence for cybersecurity and software feature enhancements, with careful attention to reliability and security.</p>
+
+      <h3>About This Portfolio</h3>
+      <p>The three artifacts that follow show how I connect design, data structures, and databases in practice. The software engineering and design artifact develops a design for The Gaming Room into a Java Spring Boot service. The algorithms and data structures artifact revisits a binary search tree, converting and enhancing the original C++ work in C#. The database artifact builds on a library lending schema with Python, PostgreSQL, and a Django interface. Together, they illustrate my approach to translating requirements into designs, selecting and implementing data structures, working with persistent data, and considering testing and security as software evolves.</p>
+    </article>
+    <h2>Capstone Artifacts</h2>
+    <section class="artifact-category" aria-labelledby="software-design">
+      <h3 id="software-design">Software Engineering &amp; Design</h3>
+      <p>Traces the design of The Gaming Room game application from its original design document to an enhanced design and a Java Spring Boot REST API.</p>
+      <ul>
+        <li><a href="Software%20Design/index.html">Artifact narrative</a></li>
+        <li><a href="Software%20Design/original/Software%20Design.docx">Original software design document (DOCX)</a></li>
+        <li><a href="Software%20Design/enhanced/Software%20Design.docx">Enhanced software design document (DOCX)</a></li>
+        <li><a href="Software%20Design/enhanced/api/README.md">Enhanced Spring Boot API overview</a></li>
+      </ul>
+    </section>
+
+    <section class="artifact-category" aria-labelledby="algorithms">
+      <h3 id="algorithms">Algorithms &amp; Data Structures</h3>
+      <p>Shows the evolution of a bid-management binary search tree from its original C++ implementation to a generic, CSV-enabled C# implementation with tests.</p>
+      <ul>
+        <li><a href="Algorithms/index.html">Artifact narrative</a></li>
+        <li><a href="Algorithms/original/BinarySearchTree.cpp">Original binary search tree (C++)</a></li>
+        <li><a href="Algorithms/enhanced/README.md">Enhanced C# application overview</a></li>
+        <li><a href="Algorithms/enhanced/BinarySearchTree.cs">Enhanced binary search tree (C#)</a></li>
+      </ul>
+    </section>
+
+    <section class="artifact-category" aria-labelledby="databases">
+      <h3 id="databases">Databases</h3>
+      <p>Develops a library lending database project from its original SQL schema and queries into a Python and PostgreSQL application with a Django web interface.</p>
+      <ul>
+        <li><a href="Databases/index.html">Artifact narrative</a></li>
+        <li><a href="Databases/original/create_tables.sql">Original library database schema (SQL)</a></li>
+        <li><a href="Databases/original/README.md">Original database project overview</a></li>
+        <li><a href="Databases/enhanced/README.md">Enhanced library lending application overview</a></li>
+        <li><a href="Databases/enhanced/webapp.py">Enhanced Django application (Python)</a></li>
+      </ul>
+    </section>
   </main>
 </body>
 </html>

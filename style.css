@@ -20,6 +20,17 @@ h1, h2 {
   line-height: 1.25;
 }
 
+.artifact-category {
+  margin-block: 1.5rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid #d0d7de;
+  border-radius: 0.5rem;
+}
+
+.artifact-category h3 {
+  margin-top: 0;
+}
+
 a {
   color: #0969da;
 }
