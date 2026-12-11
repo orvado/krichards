@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Draw It or Lose It Java Application Files | Ken Richards Computer Science Portfolio</title>
+  <link rel="stylesheet" href="../../../style.css">
+</head>
+<body>
+  <main class="api-document">
+    <nav aria-label="Portfolio navigation">
+      <a href="../../../index.html">Portfolio home</a> |
+      <a href="../../index.html">Software Engineering &amp; Design</a>
+    </nav>
+
+    <h1>Draw It or Lose It Java Application Files</h1>
+    <p>This index lists the application source, configuration, and build files. Each file link opens the original file so it can be viewed or downloaded without requiring a separate HTML copy.</p>
+
+    <h2>Application root</h2>
+    <ul>
+      <li><a href="pom.xml">pom.xml</a> - Maven build configuration, dependencies, Java version, and Spring Boot plugin settings.</li>
+      <li><a href="README.md">README.md</a> - Instructions for running the API, endpoint descriptions, and deployment considerations.</li>
+      <li><a href="README.html">README.html</a> - HTML version of the API overview.</li>
+    </ul>
+
+    <h2>src/main/resources</h2>
+    <ul>
+      <li><a href="src/main/resources/application.properties">application.properties</a> - Configures the application name, H2 database, server address, HTTP limits, and API key.</li>
+    </ul>
+
+    <h2>src/main/java/com/drawitorloseit</h2>
+    <ul>
+      <li><a href="src/main/java/com/drawitorloseit/DrawItOrLoseItApplication.java">DrawItOrLoseItApplication.java</a> - Spring Boot entry point that prepares the database directory and starts the service.</li>
+    </ul>
+
+    <h3>api</h3>
+    <ul>
+      <li><a href="src/main/java/com/drawitorloseit/api/ApiExceptionHandler.java">ApiExceptionHandler.java</a> - Converts validation, missing-resource, database, and unexpected errors into consistent JSON problem responses.</li>
+      <li><a href="src/main/java/com/drawitorloseit/api/GameController.java">GameController.java</a> - Defines the REST routes for creating and retrieving games, teams, and players.</li>
+      <li><a href="src/main/java/com/drawitorloseit/api/GameService.java">GameService.java</a> - Implements application rules, name normalization, duplicate handling, lookups, and transactional operations.</li>
+    </ul>
+
+    <h3>api/dto</h3>
+    <ul>
+      <li><a href="src/main/java/com/drawitorloseit/api/dto/GameResponse.java">GameResponse.java</a> - JSON response record containing a game's ID and name.</li>
+      <li><a href="src/main/java/com/drawitorloseit/api/dto/NameRequest.java">NameRequest.java</a> - Validated request record for names, including trimming and length limits.</li>
+      <li><a href="src/main/java/com/drawitorloseit/api/dto/PlayerResponse.java">PlayerResponse.java</a> - JSON response record containing a player's ID, name, and parent team ID.</li>
+      <li><a href="src/main/java/com/drawitorloseit/api/dto/TeamResponse.java">TeamResponse.java</a> - JSON response record containing a team's ID, name, and parent game ID.</li>
+    </ul>
+
+    <h3>game</h3>
+    <ul>
+      <li><a href="src/main/java/com/drawitorloseit/game/Entity.java">Entity.java</a> - Shared mapped superclass that provides generated IDs and names for domain entities.</li>
+      <li><a href="src/main/java/com/drawitorloseit/game/Game.java">Game.java</a> - JPA entity representing a game.</li>
+      <li><a href="src/main/java/com/drawitorloseit/game/GameRepository.java">GameRepository.java</a> - Data access operations for games, including a locking query for concurrent team creation.</li>
+      <li><a href="src/main/java/com/drawitorloseit/game/Player.java">Player.java</a> - JPA entity representing a player and its required parent team.</li>
+      <li><a href="src/main/java/com/drawitorloseit/game/PlayerRepository.java">PlayerRepository.java</a> - Data access operations for finding players by ID or name within a team.</li>
+      <li><a href="src/main/java/com/drawitorloseit/game/Team.java">Team.java</a> - JPA entity representing a team and its required parent game.</li>
+      <li><a href="src/main/java/com/drawitorloseit/game/TeamRepository.java">TeamRepository.java</a> - Data access operations for teams, including name and game lookups and locking for concurrent player creation.</li>
+    </ul>
+
+    <h3>security</h3>
+    <ul>
+      <li><a href="src/main/java/com/drawitorloseit/security/ApiKeyFilter.java">ApiKeyFilter.java</a> - Requires and validates the configured <code>X-API-Key</code> header without logging the key.</li>
+      <li><a href="src/main/java/com/drawitorloseit/security/PayloadLimitFilter.java">PayloadLimitFilter.java</a> - Buffers requests and rejects request bodies larger than 16 KiB.</li>
+      <li><a href="src/main/java/com/drawitorloseit/security/SecurityConfiguration.java">SecurityConfiguration.java</a> - Configures stateless authentication, disables CSRF, and requires authentication for all routes.</li>
+    </ul>
+  </main>
+</body>
+</html>
