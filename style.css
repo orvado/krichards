@@ -34,3 +34,32 @@ h1, h2 {
 a {
   color: #0969da;
 }
+
+.design-document {
+  max-width: 72rem;
+}
+
+.design-document img {
+  max-width: 100%;
+  height: auto;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.design-document table {
+  border-collapse: collapse;
+}
+
+.design-document th,
+.design-document td {
+  border: 1px solid #d0d7de;
+  padding: 0.5rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.design-document .evaluation-table {
+  min-width: 60rem;
+}

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Enhanced Software Design | Ken Richards Computer Science Portfolio</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="../../style.css" />
+</head>
+<body>
+<main class="design-document">
+<nav aria-label="Portfolio navigation"><a href="../../index.html">Portfolio home</a></nav>
+<p><img src="./media/image1.jpg" style="width:5.55556in;height:3.06944in" alt="The Gaming Room logo" /></p>
+<p>Draw It or Lose It</p>
+<h1 id="project-software-design-ken-richards"><strong>Project Software Design – Ken Richards</strong></h1>
+<p>Version 1.2</p>
+<h2 id="table-of-contents">Table of Contents</h2>
+<ul>
+<li><a href="#project-software-design-ken-richards">CS 230 Project Software Design</a></li>
+<li><a href="#document-revision-history">Document Revision History</a></li>
+<li><a href="#executive-summary">Executive Summary</a></li>
+<li><a href="#requirements">Requirements</a></li>
+<li><a href="#design-constraints">Design Constraints</a></li>
+<li><a href="#system-architecture-view">System Architecture View</a></li>
+<li><a href="#domain-model">Domain Model</a></li>
+<li><a href="#evaluation">Evaluation</a></li>
+<li><a href="#recommendations">Recommendations</a></li>
+</ul>
+<h2 id="document-revision-history"><u>Document Revision History</u></h2>
+<div class="table-scroll" role="region" aria-label="Document revision history table" tabindex="0">
+<table>
+<caption>Table</caption>
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 16%" />
+<col style="width: 18%" />
+<col style="width: 54%" />
+</colgroup>
+<thead>
+<tr>
+<th>Version</th>
+<th>Date</th>
+<th>Author</th>
+<th>Comments</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1.0</td>
+<td>11/14/25</td>
+<td>Ken Richards</td>
+<td>Initial implementation of design document</td>
+</tr>
+<tr>
+<td style="text-align: center;">1.1</td>
+<td>11/30/25</td>
+<td>Ken Richards</td>
+<td>Added cost considerations</td>
+</tr>
+<tr>
+<td style="text-align: center;">1.2</td>
+<td>12/11/25</td>
+<td>Ken Richards</td>
+<td>Enhanced the recommendations for clarity</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="executive-summary"><u>Executive Summary</u></h2>
+<p>The first phase of our Draw It or Lose It application is to build a robust game service module in Java that will help us to create new games, new teams, and new players. The service will allow us to add new games identified by an ID and name, and a simple lookup and retrieval process. From a game, new teams can be created and added. From a team, new players can be created and added. These objects will be fundamental in managing virtually an unlimited number of games, teams, and players on our web application</p>
+<h2 id="requirements"><u>Requirements</u></h2>
+<p><em>From a Game, one or more teams can be added, and a function allows you to check if a team name is already in use. From a Team, one or more players can be added, and a function allows you to check if a player's name is already in use. Any attempt to create a team or player with a duplicate name will fail because the function will just return the existing entity without creating a duplicate. Every game created will have an identifier guaranteed to be unique by restricting creation to a single instance of the game service.</em></p>
+<h2 id="design-constraints"><u>Design Constraints</u></h2>
+<p>Our game service must assign a unique ID to each game that is created. The same also applies to teams and players that are part of games. We also have the restriction that each team name within a game must be unique. Likewise, each player name within a team must be unique. Games should be able to lookup by ID. Teams and players should be able to lookup by ID or name within a game or team.</p>
+<p>Our game application will be deployed as two services along with a cloud database. The first service will be a web API which will provide all business logic as well as database interaction. The web API will manage new user registration, authentication, and enforce the rules of the Draw It or Lose It application. This service will be the main source of truth for game creation and operations.</p>
+<p>The second service will be a web application which will provide a website UI that allows administrators and players to interact with the game service. This application will communicate with the web API service to provide user registration, authentication, and game mechanics. As load on the web server increases, we can deploy multiple web services across different servers to distribute the work.</p>
+<h2 id="system-architecture-view"><u>System Architecture View</u></h2>
+<p>Our system will use a Spring Boot framework using the latest Java framework along with a Postgres database backend. We will implement the best practices for Java programming along with Spring Boot web services. The goal is to make the application highly performant handling multiple concurrent requests in an asynchronous manner. The application will gracefully handle simultaneous requests that might create invalid data in the system.</p>
+<h2 id="domain-model"><u>Domain Model</u></h2>
+<p>At the core of our domain model is the abstract Entity class which provides the base functionality shared by the Game, Team, and Player classes. Making this base class abstract prevents it from being instantiated. We can also declare methods and accessors which must be implemented by the classes that extend it.</p>
+<p>Our Game class contains a collection of Teams, which is indicated by the 0-to-many relationship between it and Team. This is stored in a private field named teams. We provide methods to add a new team and also a method to lookup a team by name. Our Team class contains a collection of Players which is indicated by the 0-to-many relationship between it and Player. This is stored in a private field named players.</p>
+<p>The GameService class is implemented using the Singleton design pattern to ensure that only one instance of the class can ever be created. This is important to have a single source for Games created by the service and also guarantee a unique game ID is created for each new game. It is also the main class for making a new game. From the game, we can create new teams, and from the teams, we can create new players. It is also responsible for generating new IDs for both teams and players.</p>
+<p>The ProgramDriver is a regular class which provides the main entry point of our application. For now it just performs some simple testing of the classes we are developing. In the future, it will setup the service and launch the process to listen and handle web API requests.</p>
+<p><img src="./media/image2.jpg" style="width:6.5in;height:3.26319in" alt="&quot;The Gaming Room UML diagram. The top of the diagram is labeled as com dot gamingroom. Test boxes are placed in two layers. The first layer has three text boxes and the second layer has four of them. In the first layer, the &#39;ProgramDriver&#39; textbox points to &#39;SingletonTester&#39; textbox. The &#39;ProgramDriver&#39; textbox contains the text &#39;asterisk main round brackets.&#39; The &#39;SingletonTester&#39; textbox contains the text &#39;asterisk testSingleton round brackets.&#39; The arrow between these two text boxes are labeled &#39;open two angle brackets uses close two angle brackets&#39;. In the second layer, there are &#39;GameService&#39;, &#39;Game&#39;, &#39;Team&#39;, and &#39;Player&#39; text boxes. The &#39;GameService&#39; textbox has texts arranged in two layers. The first layer contains games colon List open angle bracket Game close angle bracket, nextGamesId colon long, nextPlayer Id colon long, nextTeamId colon long, and service colon GameService. The second layer contains GameService round brackets, getinstance round brackets colon GameService, addGame open parenthesis name colon String close parenthesis colon Game, getGame open parenthesis id colon long close open parenthesis colon Game, getGame open open parenthesis name colon String close open parenthesis colon Game, getGameCount round brackets colon int, getNextPlayerID round brackets colon long, and getNextTeamId round brackets colon long. The &#39;GameService&#39; box is connected with the &#39;Game&#39; textbox with a line labeled &#39;zero dot dt dot asterisk&#39;. The &#39;Game&#39; textbox also contains text in two layers. The first layers contains the text teams colon List open angle bracket Team close angle bracket. The second layer has Game open round bracket id colon long comma name colon String close parenthesis, addTeam open parenthesis name colon String close parenthesis Team, toString round brackets colon String. The &#39;Game&#39; textbox is connected with the &#39;Team&#39; textbox with a line labeled &#39;zero dot dt dot asterisk&#39;. The &#39;Team&#39; textbox also contains text in two layers. The first layers contains the text players colon List open angle bracket Player close angle bracket. The second layer has Team open parenthesis id colon long comma name colon String close parenthesis, addPlayer open parenthesis name colon String close parenthesis colon Player, and toString round brackets colon String. The &#39;Team&#39; textbox is connected with the &#39;Player&#39; textbox with a line labeled &#39;zero dot dt dot asterisk&#39;. It contains the text Player open parenthesis id colon long comma name colon String close parenthesis and toString round brackets colon String. The &#39;Game&#39;, the &#39;Team, and the &#39;Player&#39; boxes point to the &#39;Entity&#39; textbox in first layer. The &#39;Entity&#39; textbox contains text in two layers. The first layer has the text id colon long and name colon String. The second layer has Entity round brackets, Entity open parenthesis id colon long comma name colon String close parenthesis, getId round brackets colon long, getName round brackets colon String, toString round brackets colon String." /></p>
+<h2 id="evaluation"><u>Evaluation</u></h2>
+<div class="table-scroll" role="region" aria-label="Development requirements evaluation table" tabindex="0">
+<table class="evaluation-table" style="width:100%;">
+<caption>Table</caption>
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 21%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 22%" />
+</colgroup>
+<thead>
+<tr>
+<th><strong>Development Requirements</strong></th>
+<th><strong>Mac</strong></th>
+<th><strong>Linux</strong></th>
+<th><strong>Windows</strong></th>
+<th><strong>Mobile Devices</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><strong>Server Side</strong></th>
+<td>The MacOS is built upon a Unix foundation which makes it good for web hosting, but its high cost does not come with any added benefits.</td>
+<td>Linux is widely used, proven, stable, and well-suited for hosting websites. Apache and Nginx web servers are both proven and capable.</td>
+<td>Windows is also a proven platform for hosting web services. It does come with an extra licensing cost that Linux lacks, but for companies that wish to use Windows o/s throughout, it is a viable option.</td>
+<td>Mobile devices have never been designed to host web services. They lack the applications and support neeed for modern enterprises.</td>
+</tr>
+<tr>
+<th scope="row"><strong>Client Side</strong></th>
+<td>Our primary focus is on developing a universal web application for Macos users. The one web app will service the first three operating systems. It will take about 6 months to complete and requires Java developers and node.JS developers as well as a database admin.</td>
+<td>Our primary focus is on developing a universal web application for Linux users. The one web app will service the first three operating systems. It will take about 6 months to complete and requires Java developers and node.JS developers as well as a database admin.</td>
+<td>Our primary focus is on developing a universal web application for Windows users. The one web app will service the first three operating systems. It will take about 6 months to complete and requires Java developers and node.JS developers as well as a database admin.</td>
+<td>Our second phase will involve developing an Android and iOS native application for mobile users. Until it is ready, mobile users can use the universal web application. This will require mobile app developers who know Swift and Kotlin. The app will interact with the existing web API service that was developed for the universal web application. It should take about 6 months to complete both working in parallel.</td>
+</tr>
+<tr>
+<th scope="row"><strong>Development Tools</strong></th>
+<td>The web API service will be developed in Java using the eclipse IDE. The website application will be developed in VS Code using node.js and TypeScript. Our database will be developed in PostgreSQL Source control will be done in Git and Github. Deployment will be done as a Docker container.</td>
+<td>The web API service will be developed in Java using the eclipse IDE. The website application will be developed in VS Code using node.js and TypeScript. Our database will be developed in PostgreSQL Source control will be done in Git and Github. Deployment will be done as a Docker container.</td>
+<td>The web API service will be developed in Java using the eclipse IDE. The website application will be developed in VS Code using node.js and TypeScript. Our database will be developed in PostgreSQL Source control will be done in Git and Github. Deployment will be done as a Docker container.</td>
+<td>The Android app will be developed in Android Studio using the Kotlin language. Android builds will be done locally on a Windows machine and deployed to Google App store when the release is ready. iOS mobile apps will be developed in XCode using the Swift language on Mac computers. They will be built locally and deployed to the Apple App store. Intermediate, testing builds will be placed on our development file server.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong><br />
+</strong></p>
+<h2 id="recommendations"><u>Recommendations</u></h2>
+<p>Our recommendation for developing the application is as follows:</p>
+<ol type="1">
+<li><p><strong>Operating Platform</strong>: Using containerization such as Docker will allow us to deploy our services in many different operating environments. The underlying operating system will be Debian Linux. Debian offers rock-solid stability, vast package repositories, and long-term security updates - ideal for reliable web hosting. Its minimal resource use, strong community support, and compatibility with Apache, Nginx, and Docker ensure secure, efficient, scalable web services. Linux servers can handle everything we need from authentication, authorization, database server, web hosting, web services, and REST services providing API call support. They provide a wealth of monitoring and reporting services which will allow us to track application usage and performance in real time. It is also ideal for development which can be done on a Linux workstation or a Windows workstation using the Windows Subsystem for Linux.</p></li>
+<li><p><strong>Operating Systems Architectures</strong>: Docker containers provide excellent portability, efficiency, isolation, and speed. By sharing the host kernel but isolating processes, they provide maximum security and reliability. They can start and shut down in seconds with minimal overhead. Linux has an advantage over windows not only because it is free and open source, but because it is more lightweight and resource efficient allowing us to support higher loads meaning more concurrent users and reduces the cost of the hardware needed to run those services.</p></li>
+<li><p><strong>Storage Management</strong>: LVM (Logical Volume Manager) is the best for Debian Linux storage management. It allows flexible partitioning, resizing volumes on-the-fly, snapshots for backups, and RAID integration—enhancing scalability, redundancy, and ease of administration for servers and desktops. As our user base grows, we may consider moving our static files into the cloud for better performance and load handling.</p></li>
+<li><p><strong>Memory Management</strong>: Both our web API service and web application utilize garbage collection, object pooling, and caching to minimize memory usage. The applications and the database server reuse connections drawn from a connection pool to reduce the cost of allocation, prevent memory leaks, ensure low-latency, and allow for scaling to support many simultaneous users. By keeping our Web Hosting, REST API services, and content delivery services on separate physical machines, we should be able to reduce memory usage for each machine. Having well written websites, and API services should keep memory usage under control. If we discover that memory management is a bigger issue than originally thought, we can redesign the application to work more efficiently or to distribute the work across multiple servers through load balancing.</p></li>
+<li><p><strong>Distributed Systems and Networks</strong>: Having the web API service and web application hosted on multiple servers not only improves performance but also adds a fault-tolerant redundant service that prevents downtime. Using load balancers, users can be routed to the nearest server with the lowest latency for best performance. Initially, our services will all be hosted in-house on our own servers and communicate with each other over the local area network. A firewall appliance will protect the servers from cyber attacks and malicious actors.. Even the database can be distributed across multiple nodes to provide added redundancy. This is best done through a cloud provider such as Amazon or Google since it is highly technical and requires expensive infrastructure.</p></li>
+<li><p><strong>Security</strong>: Our universal web application will only allow communication through HTTPS which provides encryption of sensitive user information. User passwords will be hashed using the latest recommended encryption standard (Argon2id). Our web API service will use Oauth 2.1 with OpenID to secure access to the game services and the database. Our database will use TLS 3.1 connection to encrypt traffic between it and all clients including the web API services. We will apply least-privileged roles, and audit with pgaudit. All server and database software will be kept current and up to date with the latest security patches every six months. All database columns which contain sensitive data will be encrypted using the pgcrypto extension which provides the pgp_sym_encrypt function for storing data and the pgp_sym_decrypt function for retrieving data. PII information includes data such as a person’s name, email address, social security number, and financial data.</p></li>
+<li><p><strong>Cost Considerations:</strong> Hosting in-house will require us to pay for the appropriate server hardware for hosting the web API services. A couple of servers will host the web application and a third server will host the web API. All of these will use open source software which comes with no cost. Also, the server environment uses free and open source software. For Java development, I recommend JetBrains IDE along with their refactoring tools which are excellent. Developing a mobile app for MacOS will require a Mac desktop computer such as a Mac Mini. All other development can be done on standard Windows machines which require the Windows 11 Pro licenses which cost about $150 each. For code signing, we will require a signing certificate which costs about $350 per year.</p></li>
+</ol>
+</main>
+</body>
+</html>
