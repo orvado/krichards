@@ -63,3 +63,25 @@ a {
 .design-document .evaluation-table {
   min-width: 60rem;
 }
+
+.api-document table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+.api-document th,
+.api-document td {
+  border: 1px solid #d0d7de;
+  padding: 0.5rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.api-document pre {
+  overflow-x: auto;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  background: #f6f8fa;
+}
